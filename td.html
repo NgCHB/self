@@ -27,6 +27,13 @@ button:active{transform:scale(.96)}
 #again{position:fixed;left:50%;bottom:calc(3% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity 1s;margin:0}
 #again.on{opacity:1;pointer-events:auto}
 .hide{opacity:0;pointer-events:none}
+.tabs{display:flex;gap:22px;margin:0 0 12px;font-size:15px;letter-spacing:.08em}
+.tabs a{opacity:.45;cursor:pointer;padding:4px 2px;border-bottom:1px solid transparent}
+.tabs a.on{opacity:1;border-color:var(--gold)}
+#tClr{margin-left:6px}
+#write.drawing{top:60%;transform:none}
+#write.drawing h1,#write.drawing .sub{display:none}
+#pad{display:none;position:fixed;inset:auto;left:50%;top:calc(25% + env(safe-area-inset-top,0px)/2);right:auto;bottom:auto;height:auto;transform:translate(-50%,-50%);width:min(72vw,calc(40vh*400/460));aspect-ratio:400/460;border-radius:16px;background:radial-gradient(120% 100% at 50% 100%,rgba(255,210,150,.95),rgba(255,236,214,.93));box-shadow:0 0 30px rgba(255,140,50,.35);touch-action:none;cursor:crosshair}
 #mus{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;margin:0;padding:0;width:40px;height:40px;border-radius:50%;background:rgba(255,213,138,.08);border:1px solid rgba(255,213,138,.35);color:var(--gold);box-shadow:none;font:400 18px/1 system-ui,sans-serif;transition:opacity .4s}
 #mus.off{opacity:.35}
 </style></head><body>
@@ -34,7 +41,9 @@ button:active{transform:scale(.96)}
 <div class="ui" id="write">
  <h1>許願</h1>
  <div class="sub">Write your wish</div>
+ <div class="tabs"><a id="tType" class="on">Type</a><a id="tDraw">Draw</a><a id="tClr">Clear</a></div>
  <textarea id="ta" maxlength="60"></textarea>
+ <canvas id="pad" width="400" height="460"></canvas>
  <button id="go">Release lantern</button>
 </div>
 <div class="ui" id="hint">Swipe across the lantern to light the fuel</div>
@@ -83,7 +92,7 @@ function renderWish(t,plain){
  const c=document.createElement('canvas');c.width=400;c.height=480;const g=c.getContext('2d');
  g.textAlign='center';g.textBaseline='middle';g.shadowBlur=3;g.shadowColor='rgba(168,16,42,.6)';
  const ink=(s,x,y)=>{g.save();g.translate(x+R(-1.5,1.5),y+R(-1.5,1.5));g.rotate(R(-.05,.05));g.fillStyle='#a8102a';g.fillText(s,0,0);g.globalAlpha=.35;g.translate(1.3,.9);g.scale(1.02,1.02);g.fillText(s,0,0);g.restore()};
- if(CJK.test(t)){const ch=Array.from(t.replace(/\s+/g,'')),n=ch.length,cols=n<=6?1:n<=14?2:n<=24?3:4,rows=Math.ceil(n/cols);
+ if(mode==='draw'){const s=Math.min(260/400,290/460),w=400*s,h=460*s;g.drawImage(pad,200-w/2,225-h/2,w,h);g.globalAlpha=.35;g.drawImage(pad,200-w/2+1.3,225-h/2+.9,w,h);g.globalAlpha=1}else if(CJK.test(t)){const ch=Array.from(t.replace(/\s+/g,'')),n=ch.length,cols=n<=6?1:n<=14?2:n<=24?3:4,rows=Math.ceil(n/cols);
   const fs=Math.min(80,300/(rows*1.08),260/(cols*1.3)),rs=fs*1.08,cs=fs*1.3;g.font=`${fs}px ${plain?'sans-serif':'"Iansui","KaiTi","STKaiti","Noto Serif TC","PingFang TC","Microsoft JhengHei",sans-serif'}`;
   ch.forEach((s,i)=>{const col=Math.floor(i/rows),row=i%rows;ink(s,200+((cols-1)/2-col)*cs,215-(rows-1)/2*rs+row*rs)})}
  else{let fs=64,ls;for(;fs>=20;fs-=2){g.font=`${fs}px ${plain?'sans-serif':'"Kaushan Script","Iansui","KaiTi","STKaiti",cursive,sans-serif'}`;ls=wrap(t,g,250);if(ls.length*fs*1.2<=290&&ls.every(l=>g.measureText(l).width<=255))break}
@@ -95,17 +104,27 @@ function hasInk(c){const d=c.getContext('2d').getImageData(0,0,400,370).data;for
 function burst(x,y,n,v){for(let i=0;i<n;i++)parts.push({x,y,vx:R(-v,v),vy:R(-v*1.4,v*.2),life:0,max:R(.5,1.4),r:R(.8,2.2)})}
 
 async function start(){
- const t=$('ta').value.trim();if(!t){$('ta').focus();return}
+ const t=mode==='draw'?'願':$('ta').value.trim();if(mode==='draw'?!drawn:!t){if(mode!=='draw')$('ta').focus();return}
  $('write').classList.add('hide');state='load';
  const q=(f)=>document.fonts.load(`60px "${f}"`,t).catch(()=>{});
  await Promise.race([Promise.all([q('Iansui'),q('Kaushan Script'),document.fonts.ready]),new Promise(r=>setTimeout(r,4000))]);let img=renderWish(t);if(!hasInk(img))img=renderWish(t,true);
  const w=Math.min(W*.66,H*.48,320);
  L={x:W/2,y:H+w,tx:W/2,ty:H*.46,w,lit:0,flame:0,ig:0,scale:.7,img,vy:0,hold:0,ph:0};
  state='ready';$('hint').classList.add('on')}
+// scribble pad: draw your wish by hand and it is printed on the lantern
+const pad=$('pad'),pg=pad.getContext('2d');let mode='type',drawn=false,pdown=false,pp=null,lw=8;
+function padClear(){pg.clearRect(0,0,400,460);drawn=false}
+function setMode(m){mode=m;$('write').classList.toggle('drawing',m==='draw');$('ta').style.display=m==='type'?'':'none';pad.style.display=m==='draw'?'block':'none';$('tType').classList.toggle('on',m==='type');$('tDraw').classList.toggle('on',m==='draw');$('tClr').style.visibility=m==='draw'?'visible':'hidden'}
+$('tType').onclick=()=>setMode('type');$('tDraw').onclick=()=>setMode('draw');$('tClr').onclick=padClear;
+function pxy(e){const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*460/r.height,t:performance.now()}}
+pad.addEventListener('pointerdown',e=>{pdown=true;pp=pxy(e);pad.setPointerCapture(e.pointerId);drawn=true;lw=8;pg.fillStyle='#a8102a';pg.beginPath();pg.arc(pp.x,pp.y,4.5,0,6.283);pg.fill()});
+pad.addEventListener('pointermove',e=>{if(!pdown)return;const p=pxy(e),d=Math.hypot(p.x-pp.x,p.y-pp.y),v=d/Math.max(1,p.t-pp.t);lw=lw*.7+Math.max(3,Math.min(13,13-v*5))*.3;pg.strokeStyle='#a8102a';pg.lineCap=pg.lineJoin='round';pg.lineWidth=lw;pg.beginPath();pg.moveTo(pp.x,pp.y);pg.lineTo(p.x,p.y);pg.stroke();pp=p});
+['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>pdown=false));
+setMode('type');
 $('go').onclick=start;
 ['Iansui','Kaushan Script'].forEach(f=>document.fonts.load(`40px "${f}"`,'Aa願').catch(()=>{}));
 $('ta').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();start()}});
-$('again').onclick=()=>{L=null;state='write';$('ta').value='';['again'].forEach(i=>$(i).classList.remove('on'));$('msg').classList.remove('on');$('write').classList.remove('hide')};
+$('again').onclick=()=>{L=null;state='write';$('ta').value='';padClear();['again'].forEach(i=>$(i).classList.remove('on'));$('msg').classList.remove('on');$('write').classList.remove('hide')};
 
 // swipe to ignite
 let px=0,py=0,down=false;
