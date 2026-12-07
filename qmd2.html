@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>丙火 Personal BaZi Guide</title>
+<style>
+:root{--bg:#edf1ec;--fg:#1c2a29;--mut:#5f7270;--card:#fafcf9;--ln:#cfdad4;--g:#2a6b57;--y:#9a6a0c;--r:#a3283a;--seal:#a3283a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1918;--fg:#e4eeea;--mut:#92a8a3;--card:#172423;--ln:#2b3f3c;--g:#58c2a0;--y:#e2b24e;--r:#f07a8a;--seal:#e5566a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1918;--fg:#e4eeea;--mut:#92a8a3;--card:#172423;--ln:#2b3f3c;--g:#58c2a0;--y:#e2b24e;--r:#f07a8a;--seal:#e5566a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
+main{max-width:620px;margin:0 auto;padding:14px 14px 30px}
+h1{font:600 20px/1.3 "Noto Serif SC","Songti SC",Georgia,serif;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.nat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.nat div{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:6px 4px;text-align:center;font-size:12px;color:var(--mut)}
+.nat b{display:block;font:600 22px/1.2 "Noto Serif SC","Songti SC",Georgia,serif;color:var(--fg);letter-spacing:2px}
+.tabs{display:flex;border-bottom:2px solid var(--ln);margin-bottom:10px}
+.tabs button{flex:1;background:none;border:0;padding:10px 0;font:inherit;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tabs button.on{color:var(--fg);font-weight:600;border-color:var(--seal)}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nav .lb{flex:1;text-align:center;font-weight:600}
+.nav button,.nav input{background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn{font:700 34px/1.1 "Noto Serif SC","Songti SC",Georgia,serif;letter-spacing:3px;color:var(--seal)}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1.5px solid currentColor}
+.g{color:var(--g)}.y{color:var(--y)}.r{color:var(--r)}
+.mut{color:var(--mut);font-size:13px}
+.tag{margin:6px 0;padding-left:10px;border-left:3px solid currentColor;font-size:14px;color:var(--fg)}
+.tag b{font-weight:700}
+.tag.g{border-color:var(--g)}.tag.y{border-color:var(--y)}.tag.r{border-color:var(--r)}
+.tip{font-size:14px;color:var(--mut)}
+.da{border-top:1px dashed var(--ln);padding-top:8px;font-size:14px}
+.row{display:grid;grid-template-columns:46px 1fr 78px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ln);cursor:pointer;font-size:14px}
+.row:last-child{border:0}
+.bar{height:8px;border-radius:4px;background:currentColor;opacity:.85}
+.yr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.yr div{border:1px solid var(--ln);border-radius:6px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}
+.yr b{display:block;font:600 18px "Noto Serif SC","Songti SC",serif;color:var(--fg)}
+ul,ol{padding-left:20px;margin:6px 0}
+h3{margin:0 0 6px;font-size:15px}
+.qbtn{background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:6px;padding:9px 12px;font:inherit;cursor:pointer;width:100%}.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}.qc{border:2px solid var(--ln);border-radius:6px;padding:4px 2px;text-align:center;font-size:12px;line-height:1.4;color:var(--mut)}.qc b{display:block;font:600 16px "Noto Serif SC","Songti SC",serif;color:var(--fg)}.qc.ok{border-color:var(--g)}.qc.no{border-color:var(--r)}
+.foot{font-size:12px;color:var(--mut);margin-top:14px}
+</style></head><body><main>
+<h1>丙火 Personal BaZi Guide</h1>
+<p class="sub">Advice built from your chart. Wood and Fire help you, Water and Metal weigh on you.</p>
+<div class="nat"><div>Year<b>壬戌</b></div><div>Month<b>辛亥</b></div><div>Day<b>丙申</b></div><div>Hour<b>癸巳</b></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="nav"><button id="pv" aria-label="Previous">‹</button><div class="lb" id="lb"></div><button id="nx" aria-label="Next">›</button><button id="td">Today</button></div>
+<div id="out"></div>
+<p class="foot">Traditional BaZi guidance, not medical, legal or financial advice. Month boundaries follow solar terms and can be off by a day. Qimen day charts count Ju daily from the Jia Zi day nearest each solstice, and match your 3 and 4 Dec 2026 charts.</p>
+<script>
+const S="甲乙丙丁戊己庚辛壬癸",B="子丑寅卯辰巳午未申酉戌亥";
+const SE=[0,0,1,1,2,2,3,3,4,4],BE=[4,2,0,0,2,1,1,2,3,3,2,4],HB=[9,5,0,1,4,2,3,5,6,7,4,8];
+const EW=[2,1.5,0,-1,-2],NS=[8,7,2,9],NB=[10,11,8,5];
+const HE=[1,0,11,10,9,8,7,6,5,4,3,2],HA=[7,6,5,4,3,2,1,0,11,10,9,8];
+const TGN=[["比肩","劫财"],["食神","伤官"],["偏财","正财"],["七杀","正官"],["偏印","正印"]];
+const tg=s=>TGN[(SE[s]+4)%5][s%2?1:0];
+const TA={"比肩":"Steady self-reliance. Good for solo work and finishing what you started; avoid stubbornness.","劫财":"Rivals and leaks. Avoid lending, guarantees and joint money, and keep spending in check.","食神":"Creative flow. Teach, write, build and enjoy simple pleasures.","伤官":"Sharp expression. Great for teaching and presenting, risky for arguing with superiors.","偏财":"Opportunity and networking. Good for side income; don’t gamble or overreach.","正财":"Practical, steady gains. Money and the partner star are active, so tend to home and budget.","七杀":"Pressure and deadlines. Stay disciplined and avoid confrontation.","正官":"Structure and recognition. Good for formal matters, exams and dealing with authority.","偏印":"Research and unconventional learning. Watch overthinking and isolation.","正印":"Your best support. Study, mentors, credentials and rest all work in your favor."};
+const TIP=["Wood supports you: plan, study, and spend time in green spaces.","Fire strengthens you: act, exercise and meet allies; avoid rashness.","Earth steadies: finish tasks, eat regularly, stay grounded.","Metal drains you: tidy up, avoid formal disputes and overspending.","Water chills your fire: keep warm, sleep early, don’t carry others’ burdens."];
+const BP=["elders and roots","career and colleagues","marriage and home","children and vitality"],SP=["elders and authority","money and the partner star","yourself","work pressure and children"];
+const DA={g:["Push forward: applications, teaching, publishing, important talks.","Overreaching or promising too much."],y:["Routine work, planning, light socialising.","Big purchases or signing in a rush."],r:["Rest, review, keep a low profile, sleep early, stay warm.","Confrontation, big decisions, lending money, late nights."]};
+const rate=x=>x>=2?["Very favorable","g"]:x>=.7?["Favorable","g"]:x>-.7?["Mixed","y"]:x>-2.2?["Cautious","y"]:["Challenging","r"];
+function ev(s,b){let sc=EW[SE[s]]*.8+EW[BE[b]],t=[];
+NB.forEach((n,i)=>{
+if(b==(n+6)%12){sc-=i==3?2:1.5;t.push(["r",B[b]+B[n]+"冲","Clash with "+BP[i]+": tension or disruption."])}
+else if(HE[n]==b){sc+=.5;t.push(["g",B[b]+B[n]+"合","Harmony with "+BP[i]+"."])}
+else if(HA[n]==b){sc-=.6;t.push(["y",B[b]+B[n]+"害","Quiet friction around "+BP[i]+"."])}});
+if(b==2){sc-=1.2;t.push(["r","寅巳申刑","Completes the three punishments with 巳 and 申: obstacles, sharp words, rough treatment."])}
+NS.forEach((n,i)=>{const d=Math.abs(s-n);
+if(d==6&&Math.min(s,n)<4){sc-=i==2?2:1;t.push(["r",S[s]+S[n]+"冲",i==2?"Stem clash directly on you: pressure falls on you personally.":"Stem clash on "+SP[i]+"."])}
+else if(d==5){sc+=i==0?.5:.2;t.push(["g",S[Math.min(s,n)]+S[Math.max(s,n)]+"合",["Softens pressure from elders or authority.","Your partner and money star is drawn in: a bond or tie around money or a relationship.","You are drawn into a bond: attraction to money, opportunity or a relationship tie. It can distract you, and the water it forms is unfavorable, so don’t overcommit.","Work pressure and children’s matters get tied together."][i]])}});
+return{sc,t}}
+const pn=(s,b)=>S[s]+B[b];
+function fl(s,b){const r1=(SE[s]+4)%5,r2=(SE[HB[b]]+4)%5,cl=NB.map(n=>b==(n+6)%12),ha=NB.map(n=>HA[n]==b),sc=NS.map(n=>Math.abs(s-n)==6&&Math.min(s,n)<4);return{r1,r2,cl,ha,hm:NB.map(n=>HE[n]==b),sc,has:r=>r1==r||r2==r,home:cl[2]||ha[2]||sc[2]||b==2,money:r1==0||r2==0||cl[1]||sc[1]}}
+function lifeHtml(s,b){const f=fl(s,b),el=SE[s],L=[];
+L.push(["Work",(f.has(4)?"strong for curriculum, research, training others and writing.":f.has(3)?"authority and deadlines in focus. Be punctual, document everything, avoid arguing with superiors.":f.has(1)?"teaching and presenting shine; choose words carefully with superiors.":f.has(2)?"practical results. Follow through on admin, budgets and projects.":"work alongside peers, but guard your own ideas.")+(f.cl[1]||f.ha[1]?" Colleague friction is possible.":""),f.cl[1]||f.ha[1]?"y":"g"]);
+L.push(["Money",f.money?"leaks or a shaken partner star. No loans, guarantees or big purchases; keep spending on budget.":f.has(2)?"income can come through skill. Good for pricing, invoicing and side projects.":"steady. Stick to your plan.",f.money?"r":"g"]);
+L.push(["Home",f.home?"friction is likely. Keep talks short and calm, avoid late-night arguments, keep records, and lean on people you trust. If it ever turns unsafe, get help early.":f.hm[2]?"warmth is possible. A good day for a gentle conversation.":"neutral. Small kindnesses and routine keep the peace.",f.home?"r":f.hm[2]?"g":"y"]);
+L.push(["Sons","Elder (癸): "+(s==3||b==6?"more sensitive or unsettled, so give him room to talk. ":"steady, good for homework routine and one-to-one time. ")+"Younger (丁): "+(el<2?"runs hot, so use physical play, calm routines and firm limits.":"settled, a good day for learning and structure.")+(f.cl[3]?" The children palace is clashed, so watch their health and your own energy.":""),s==3||b==6||f.cl[3]?"y":"g"]);
+L.push(["Health",el==4||b==11||b==0?"Water is high. Keep warm, sleep early, avoid cold food and late nights.":f.cl[3]||f.sc[2]?"heart, blood pressure and sleep are under strain. Slow down and take short walks.":el==1?"fire is strong. Watch heat, temper and sleep.":el==2?"keep meals regular and light.":"a good day to exercise outdoors.",el==4||f.cl[3]||f.sc[2]?"y":"g"]);
+return `<h3>For you</h3>`+L.map(x=>`<div class="tag ${x[2]}"><b>${x[0]}</b> ${x[1]}</div>`).join("")}
+function weekTips(days){const nm=a=>a.length?a.map(x=>WD[x.d.getDay()]).join(", "):"none",f=days.map(x=>{const p=P(x.d);return{...x,f:fl(p.ds,p.db)}});
+return `<div class="tag g"><b>Teaching, studying, key talks</b> ${nm(f.filter(x=>x.f.has(4)||x.f.has(1)||x.sc>=.7).slice(0,3))}</div><div class="tag r"><b>No money decisions</b> ${nm(f.filter(x=>x.f.money))}</div><div class="tag y"><b>Handle home topics with extra care</b> ${nm(f.filter(x=>x.f.home))}</div><div class="tag g"><b>Calm days for family time</b> ${nm(f.filter(x=>!x.f.home&&x.sc>-2.2).slice(0,3))}</div>`}
+function qTips(ps){const A=R.map(n=>ps[n]),w=[["开","Meetings, applications, negotiations"],["生","Money and new income"],["景","Teaching prep, exams, documents"],["休","Rest and mending family ties"]];
+return `<h3>For you</h3>`+w.map(([d,t])=>{const x=A.find(y=>y.door==d);return `<div class="tag ${x.de||x.sc<0?"y":"g"}"><b>${t}:</b> face ${x.full}${x.de?", but it is empty so help is weak":x.sc<0?", with some cautions":""}.</div>`}).join("")}
+function actHtml(s,b,sc){const f=fl(s,b),el=SE[s],g=[],d=[];
+if(f.has(4))g.push("Do your hardest thinking early: curriculum design, research, writing or training prep, and ask a mentor or senior for input.");
+if(f.has(1))g.push("Do the teaching, presenting or recording you have been postponing, and share a resource you made.");
+if(f.has(2))g.push("Send invoices, quotes or proposals and finalise a pricing or product idea.");
+if(f.has(3))g.push("Handle formal matters: applications, submissions and meetings with superiors. Arrive early and keep written records.");
+if(f.has(0))g.push("Exercise and meet allies. Lead or join a team session.");
+if(f.hm[2])g.push("Use the harmony at home: plan a warm conversation or a small outing together.");
+g.push("Do your most important task before noon, then end the day by writing tomorrow’s top three.","Take a short walk in the sun to feed your Fire.");
+if(f.cl[3])d.push("Protect your energy: don’t overbook, take 10-minute breaks and go to bed early. Postpone anything needing heavy concentration.");
+if(f.home)d.push("At home, speak less and last, keep answers short, don’t reopen old disputes, and save hard topics for another day. Write down anything important and stay near people who support you.");
+if(f.money)d.push("Postpone purchases, loans and guarantees. Check bills and accounts instead, and sleep on any money decision for 24 hours.");
+if(f.cl[1]||f.ha[1]||f.has(3))d.push("At work, put things in writing, double-check deadlines, avoid debates with superiors, and stick to routine tasks.");
+if(el==4||b==11||b==0)d.push("Keep warm: warm meals and drinks, no cold food, and sleep before 11 pm.");
+if(el==3)d.push("Tidy your desk and files. Avoid signing or formal disputes.");
+if(b==2)d.push("Drive and travel carefully, check documents twice and slow down your speech.");
+d.push("Keep the day light: finish one small task and rest early.");
+let st,t;
+if(sc>=.7){const w=d.length>1?d[0]:null;st=g.slice(0,w?3:4);if(w)st.push("Watch out: "+w);t="Make the most of it"}
+else if(sc<=-.7){st=d.slice(0,4);t="Limit the damage"}
+else{st=g.slice(0,2).concat(d.slice(0,2));t="Steady steps"}
+return `<div class="da"><h3>${t}</h3><ol>${st.map(x=>`<li>${x}</li>`).join("")}</ol></div>`}
+function card(lab,s,b,extra){const e=ev(s,b),[rl,rc]=rate(e.sc),g=tg(s),h=tg(HB[b]);
+return `<div class="card"><div class="hd"><span class="pn">${pn(s,b)}</span><span class="pill ${rc}">${rl}</span></div><div class="mut">${lab}. ${g} on the stem, ${h} in the branch.</div><p>${TA[g]}</p>${e.t.map(x=>`<div class="tag ${x[0]}"><b>${x[1]}</b> ${x[2]}</div>`).join("")}<p class="tip">${TIP[SE[s]]}</p>${lifeHtml(s,b)}${extra||""}${actHtml(s,b,e.sc)}</div>`}
+const D0=Date.UTC(2000,0,1),JIE=[6,4,6,5,6,6,7,7,8,8,7,7];
+const add=(d,k)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k,12);
+function P(dt){const y=dt.getFullYear(),m=dt.getMonth(),d=dt.getDate();
+const di=Math.round((Date.UTC(y,m,d)-D0)/864e5),p=((di+54)%60+60)%60;
+const Y=(m==0||(m==1&&d<4))?y-1:y,ys=((Y-4)%10+10)%10,yb=((Y-4)%12+12)%12;
+const mb=d>=JIE[m]?(m+1)%12:m,ms=((ys%5)*2+2+(mb-2+12)%12)%10;
+return{Y,ys,yb,ms,mb,ds:p%10,db:p%12}}
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=d=>WD[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear();
+const fs=d=>d.getDate()+" "+MN[d.getMonth()];
+const dsc=d=>{const p=P(d);return ev(p.ds,p.db).sc};
+const LK=["壬子","癸丑","甲寅","乙卯","丙辰","丁巳","戊午"];
+const LKT={"乙卯":"Wood luck (2022 to 2032): strong support for study and work. 乙辛冲 can stir money and partner friction.","甲寅":"Wood luck: strong support, but 寅巳申 punishments run through the decade.","丙辰":"Fire luck begins in 2032: your chart gains strength and recognition.","丁巳":"Fire luck: strength, recognition and stability."};
+const YN={2026:"丙午: fire lifts your energy, but 丙壬冲 and 丙辛合 bring competition, overreach and money entanglements.",2027:"丁未: the 亥卯未 wood frame favors study, credentials and recognition. 丁癸冲 and 戌未刑 strain home, money and elders. Push hard from February to June, take care in July.",2028:"戊申: the spouse palace repeats, so expect a turning point at home. Prepare steadily and keep records."};
+const QM=`<div class="card"><h3>Qimen for 3 Dec 2026</h3><div class="mut">辛 day, 己 month, read from your screenshot</div><ul><li><b>Best direction is North (坎).</b> Open door 開 with the Chief 值符: start things, apply, meet, sign.</li><li><b>Northwest (乾):</b> 戊 over 丙, Green Dragon Returns 青龍返首, your Day Master stem. A lucky pattern, but the Fear door and Snake bring worry, so prepare calmly.</li><li><b>Southeast (巽):</b> 丙 over 戊, Flying Bird Falls into Cave 飛鳥跌穴, with the Horse Star. Good for planning and travel ideas; the Harm door and Tortoise mean watch for deception and avoid confrontation.</li><li><b>East and Northeast:</b> Life and Rest doors are fine, but both sit in Death and Emptiness 空亡, so their help is weak.</li><li><b>Avoid South (離):</b> 辛 Penance with White Tiger and the Shut door.</li></ul></div>`;
+const ST="戊己庚辛壬癸丁丙乙",R=[1,8,3,4,9,2,7,6],PB={1:[0],8:[1,2],3:[3],4:[4,5],9:[6],2:[7,8],7:[9],6:[10,11]};
+const SN={1:"蓬",8:"任",3:"冲",4:"辅",9:"英",2:"芮",7:"柱",6:"心"},DN={1:"休",8:"生",3:"伤",4:"杜",9:"景",2:"死",7:"惊",6:"开"},DEI=["符","蛇","阴","合","虎","玄","地","天"];
+const DIR={1:"North",8:"Northeast",3:"East",4:"Southeast",9:"South",2:"Southwest",7:"West",6:"Northwest"},SH={1:"N",8:"NE",3:"E",4:"SE",9:"S",2:"SW",7:"W",6:"NW"};
+const TC=[5.4055,20.12,3.87,18.73,5.63,20.646,4.81,20.1,5.52,21.04,5.678,21.37,7.108,22.83,7.5,23.13,7.646,23.042,8.318,23.438,7.438,22.36,7.18,21.94],TM=[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12];
+const TJ=["285","396","852","963","174","396","417","528","417","528","639","936","825","714","258","147","936","714","693","582","693","582","471","174"];
+const TN="小寒大寒立春雨水惊蛰春分清明谷雨立夏小满芒种夏至小暑大暑立秋处暑白露秋分寒露霜降立冬小雪大雪冬至";
+const DSC={开:2,休:2,生:2,景:.5,伤:-1.5,杜:-1.5,惊:-2,死:-2.5},SSC={辅:1,心:1,任:1,冲:0,英:-.3,蓬:-1,芮:-1,柱:-1},GSC={符:1.5,阴:1,合:1,天:1,地:.5,蛇:-1,虎:-1.5,玄:-1};
+const FG={"戊丙":[2,"Green Dragon Returns 青龙返首"],"丙戊":[2,"Flying Bird Falls into Cave 飞鸟跌穴"],"乙辛":[-2,"Green Dragon Escapes 青龙逃走"],"辛乙":[-2,"White Tiger Rampant 白虎猖狂"],"丙庚":[-2,"Mars Enters Venus 荧入太白"],"庚丙":[-2,"Venus Enters Mars 太白入荧"],"庚癸":[-2,"Grand Structure 大格"],"丁癸":[-2,"Vermilion Bird Falls in River 朱雀投江"],"癸丁":[-2,"Writhing Snake 螣蛇夭矫"]};
+const DT={开:"launch, apply, meet, negotiate",休:"rest, recruit, mend ties",生:"grow money, build, nurture",景:"study, exams, documents",伤:"avoid confrontation",杜:"stay quiet, keep things private",惊:"expect alarms and disputes",死:"endings only, start nothing"};
+const td=(y,k)=>{const y2=y%100,L=Math.floor((k<4?y2-1:y2)/4);return new Date(y,TM[k]-1,Math.floor(y2*.2422+TC[k])-L,12)};
+function jup(F){let best,bd=1e15;for(const y of[F.getFullYear()-1,F.getFullYear(),F.getFullYear()+1])for(let k=0;k<24;k++){const d=Math.abs(td(y,k)-F);if(d<bd){bd=d;best=k}}return best}
+function qimen(dt){const di=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-D0)/864e5),p=((di+54)%60+60)%60,ds=p%10,db=p%12;
+const ux=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-D0)/864e5),jz=t=>{const r=((t-6)%60+60)%60;return r<=30?t-r:t+60-r};let an=[];for(const y of[dt.getFullYear()-1,dt.getFullYear(),dt.getFullYear()+1]){an.push([jz(ux(td(y,11))),0]);an.push([jz(ux(td(y,23))),1])}an=an.filter(a=>a[0]<=di).sort((a,b)=>b[0]-a[0]);const yang=an[0][1]==1,o=di-an[0][0],ju=yang?o%9+1:9-o%9;
+const ord=yang?[1,2,3,4,5,6,7,8,9]:[9,8,7,6,5,4,3,2,1],e0=ord.indexOf(ju),E={};for(let i=0;i<9;i++)E[ord[(e0+i)%9]]=ST[i];
+const j=(p-ds)/10,xs=ST[j],pal=s=>+Object.keys(E).find(q=>E[q]==s),fix=q=>q==5?2:q,ri=q=>R.indexOf(q);
+const xr=pal(xs),xp=fix(xr),cs=ds?S[ds]:xs,tp=fix(pal(cs)),sh=ri(tp)-ri(xp),dp=fix(ord[(ord.indexOf(xr)+ds)%9]),s2=ri(dp)-ri(xp);
+const H={},ST2={},DO={},GD={};
+R.forEach((q,i)=>{const t=R[(i+sh+8)%8];H[t]=E[q];ST2[t]=SN[q];const u=R[(i+s2+8)%8];DO[u]=DN[q]});
+DEI.forEach((g,i)=>GD[R[(ri(tp)+(yang?i:-i)+8)%8]]=g);
+const eb=[10-2*j,11-2*j],hb=[2,11,8,5][db%4],ps={};
+R.forEach(q=>{const x={q,dir:SH[q],full:DIR[q],h:H[q],e:E[q],star:ST2[q],door:DO[q],deity:GD[q],de:PB[q].some(b=>eb.includes(b)),hs:PB[q].includes(hb),fm:[]};
+let sc=DSC[x.door]+SSC[x.star]+GSC[x.deity];const f=FG[x.h+x.e];if(f){sc+=f[0];x.fm.push(f[1])}
+if(x.h=="丙"&&x.door=="生"&&x.deity=="天")x.fm.push("Spirit Escape 神遁");
+if(x.h=="丁"&&x.door=="生"&&x.deity=="地")x.fm.push("Ghost Escape 鬼遁");
+if(x.h=="丁"&&x.door=="休"&&x.deity=="阴")x.fm.push("Human Escape 人遁");
+if(x.h=="乙"&&x.door=="开"&&x.e=="己")x.fm.push("Earth Escape 地遁");
+if(x.h=="丙"&&x.door=="生"&&x.e=="丁")x.fm.push("Heaven Escape 天遁");
+x.fm.length>(f?1:0)&&(sc+=1.5);if(x.de)sc*=.4;x.sc=sc;ps[q]=x});
+return{ps,yang,ju,term:(yang?"冬至":"夏至")+" cycle",c:E[5],pil:pn(ds,db)}}
+function qhtml(dt){const q=qimen(dt),ps=q.ps,L=R.map(n=>ps[n]).sort((a,b)=>b.sc-a.sc),d=x=>`${x.full} (${x.door} door: ${DT[x.door]})`;
+const cell=x=>`<div class="qc ${x.sc>=2?"ok":x.sc<=-2?"no":""}"><small>${x.dir}</small><div>${x.deity}${x.star}</div><b>${x.h}${x.e}</b><div>${x.door}${x.de?" 空":""}${x.hs?" 马":""}</div></div>`;
+const g=[4,9,2,3,5,7,8,1,6].map(n=>n==5?`<div class="qc"><small>C</small><b>${q.c}</b></div>`:cell(ps[n])).join("");
+const me=R.map(n=>ps[n]).find(x=>x.h=="丙"),fm=R.map(n=>ps[n]).filter(x=>x.fm.length).map(x=>`<div class="tag ${x.sc>0?"g":"r"}"><b>${x.full}</b> ${x.fm.join(", ")}</div>`).join("");
+return `<p class="mut">${q.yang?"Yang":"Yin"} dun, Ju ${q.ju}, ${q.term}, day ${q.pil}. Top is South. Each box: deity and star, heaven and earth stems, door. 空 empty, 马 horse star.</p><div class="qg">${g}</div><div class="tag g"><b>Go toward</b> ${d(L[0])}; then ${d(L[1])}.</div><div class="tag r"><b>Avoid</b> ${d(L[7])}; also ${d(L[6])}.</div>${me?`<div class="tag ${me.sc>=1?"g":me.sc<=-1?"r":"y"}"><b>Your 丙 palace is ${me.full}</b> with the ${me.door} door. ${me.sc>=1?"Supportive, so act on key matters.":me.sc<=-1?"Under strain, so stay calm and delay big moves.":"Neutral, so keep to routine."}</div>`:""}${fm}${qTips(ps)}<p class="mut">Deities: 符 Chief, 蛇 Snake, 阴 Moon, 合 Harmony, 虎 Tiger, 玄 Tortoise, 地 Earth, 天 Heaven.</p>`}
+let qOn=false,view="d",cur=add(new Date(),0);
+const $=id=>document.getElementById(id);
+function mrange(dt){const k=x=>{const p=P(x);return p.ms*100+p.mb},m=k(dt);let a=dt,z=dt;while(k(add(a,-1))==m)a=add(a,-1);while(k(add(z,1))==m)z=add(z,1);return[a,z]}
+function list(arr){return arr.map(x=>{const[l,c]=rate(x.sc),p=P(x.d);return `<div class="row" data-d="${+x.d}"><span>${fs(x.d)}</span><span>${pn(p.ds,p.db)} ${WD[x.d.getDay()]}</span><span class="${c}">${l}</span></div>`}).join("")}
+function render(){
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
+let h="",p=P(cur);
+if(view=="d"){$("lb").textContent=fd(cur);h=card("Day pillar",p.ds,p.db);
+h+=`<div class="card"><button class="qbtn" id="qb">${qOn?"Hide":"Show"} Qimen chart for this day</button>${qOn?qhtml(cur):""}</div>`}
+if(view=="w"){const mon=add(cur,-((cur.getDay()+6)%7)),days=[...Array(7)].map((_,i)=>{const d=add(mon,i);return{d,sc:dsc(d)}});
+$("lb").textContent=fs(mon)+" to "+fs(add(mon,6));
+const bs=[...days].sort((a,b)=>b.sc-a.sc),best=bs.slice(0,2).map(x=>WD[x.d.getDay()]),worst=bs.slice(-2).map(x=>WD[x.d.getDay()]),avg=days.reduce((a,x)=>a+x.sc,0)/7,[rl,rc]=rate(avg);
+h=`<div class="card"><div class="hd"><h3>This week overall</h3><span class="pill ${rc}">${rl}</span></div><p>Best days for important matters: <b>${best.join(" and ")}</b>. Keep a low profile and avoid big decisions on <b>${worst.join(" and ")}</b>. Tap a day for its detail.</p>${weekTips(days)}</div><div class="card">${days.map(x=>{const p=P(x.d),[l,c]=rate(x.sc);return `<div class="row" data-d="${+x.d}"><span>${WD[x.d.getDay()]} ${x.d.getDate()}</span><span class="${c}"><div class="bar" style="width:${Math.max(6,Math.min(100,(x.sc+6)/12*100))}%"></div></span><span>${pn(p.ds,p.db)}</span></div>`}).join("")}</div>`}
+if(view=="m"){const[a,z]=mrange(cur),days=[];for(let d=a;d<=z;d=add(d,1))days.push({d,sc:dsc(d)});
+$("lb").textContent=fs(a)+" to "+fs(z);
+const bs=[...days].sort((x,y)=>y.sc-x.sc);
+h=card("Month pillar",p.ms,p.mb)+`<div class="card"><h3>Best days</h3>${list(bs.slice(0,4))}</div><div class="card"><h3>Days to take care</h3>${list(bs.slice(-4).reverse())}</div>`}
+if(view=="y"){const Y=p.Y,li=Math.max(0,Math.min(6,Math.floor((Y-1992)/10))),lk=LK[li];
+$("lb").textContent=Y+" (from 4 Feb)";
+const ys=p.ys,yb=p.yb;
+const ex=`<p class="tip"><b>Luck pillar ${lk}.</b> ${LKT[lk]||"Decade luck continues."}</p>${YN[Y]?`<p><b>Year note.</b> ${YN[Y]}</p>`:""}`;
+h=card("Year pillar",ys,yb,ex)+`<div class="card"><h3>Month by month</h3><div class="yr">${[...Array(12)].map((_,k)=>{const mb=(2+k)%12,ms=((ys%5)*2+2+k)%10,[l,c]=rate(ev(ms,mb).sc);return `<div>${MN[(1+k)%12]}<b>${pn(ms,mb)}</b><span class="${c}">${l}</span></div>`}).join("")}</div></div>`}
+$("out").innerHTML=h;
+if($("qb"))$("qb").onclick=()=>{qOn=!qOn;render()};
+document.querySelectorAll("[data-d]").forEach(r=>r.onclick=()=>{cur=new Date(+r.dataset.d);view="d";render()})}
+$("tabs").innerHTML=[["d","Day"],["w","Week"],["m","Month"],["y","Year"]].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join("");
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+$("pv").onclick=()=>{if(view=="d")cur=add(cur,-1);if(view=="w")cur=add(cur,-7);if(view=="m")cur=add(mrange(cur)[0],-1);if(view=="y")cur=new Date(cur.getFullYear()-1,cur.getMonth(),Math.min(cur.getDate(),28),12);render()};
+$("nx").onclick=()=>{if(view=="d")cur=add(cur,1);if(view=="w")cur=add(cur,7);if(view=="m")cur=add(mrange(cur)[1],1);if(view=="y")cur=new Date(cur.getFullYear()+1,cur.getMonth(),Math.min(cur.getDate(),28),12);render()};
+$("td").onclick=()=>{cur=add(new Date(),0);render()};
+render();
+</script></main></body></html>
