@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where I Parked</title>
+<meta name="claude:search" content="A simple car park level tracker. Tap a level such as B2, B1M, 3 or 4M to record where you parked; the level is drawn on the browser tab icon and remembered. Looks like a bold, minimal parking sign. Also called parking spot reminder or car locator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" id="fav" href="data:,">
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --text:#14181f; --muted:#6b7280;
+  --blue:#1d4ed8; --blueText:#ffffff; --border:#d5d9e0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1218; --card:#1b2029; --text:#f1f3f7; --muted:#9aa3b2;
+    --blue:#3b82f6; --blueText:#ffffff; --border:#323a48;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1218; --card:#1b2029; --text:#f1f3f7; --muted:#9aa3b2;
+  --blue:#3b82f6; --blueText:#ffffff; --border:#323a48;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:18px;margin:4px 0 16px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.sign{background:var(--blue);color:var(--blueText);border-radius:20px;text-align:center;padding:22px 12px;margin-bottom:20px}
+.sign small{display:block;font-size:14px;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+.sign strong{display:block;font-size:72px;line-height:1.1;font-weight:800}
+.sign em{display:block;font-size:13px;opacity:.85;font-style:normal;min-height:1.2em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer}
+.lv{background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:14px;padding:18px 0;font-size:26px;font-weight:700}
+.lv:active{transform:scale(.97)}
+.lv.on{background:var(--blue);color:var(--blueText);border-color:var(--blue)}
+.clear{width:100%;margin-top:16px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Where I parked</h1>
+  <div class="sign" aria-live="polite">
+    <small>Parked at</small>
+    <strong id="cur">–</strong>
+    <em id="when"></em>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="clear" id="clear">Clear (I've left)</button>
+</main>
+<script>
+(function(){
+  var LEVELS=["B2","B2M","B1","B1M","1","1M","2","2M","3","3M","4","4M"];
+  var KEY="parkedLevel";
+  var grid=document.getElementById("grid"),cur=document.getElementById("cur"),
+      when=document.getElementById("when"),fav=document.getElementById("fav");
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+  function save(v){try{if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY)}catch(e){}}
+
+  function drawIcon(label){
+    var c=document.createElement("canvas");c.width=c.height=64;
+    var x=c.getContext("2d");
+    if(label){
+      x.fillStyle="#1d4ed8";
+      x.beginPath();
+      if(x.roundRect)x.roundRect(0,0,64,64,14);else x.rect(0,0,64,64);
+      x.fill();
+      x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
+      var size=label.length>=3?30:label.length===2?38:50;
+      x.font="800 "+size+"px system-ui,Arial,sans-serif";
+      x.fillText(label,32,35);
+    }else{
+      x.fillStyle="#6b7280";
+      x.beginPath();
+      if(x.roundRect)x.roundRect(0,0,64,64,14);else x.rect(0,0,64,64);
+      x.fill();
+      x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
+      x.font="800 44px system-ui,Arial,sans-serif";
+      x.fillText("P",32,35);
+    }
+    var n=document.createElement("link");
+    n.rel="icon";n.id="fav";n.type="image/png";n.href=c.toDataURL("image/png");
+    fav.replaceWith(n);fav=n;
+  }
+
+  function render(state){
+    var label=state&&state.level||"";
+    cur.textContent=label||"–";
+    when.textContent=state?"Saved "+new Date(state.time).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Tap a level below";
+    document.title=label?"Parked: "+label:"Where I Parked";
+    drawIcon(label);
+    Array.prototype.forEach.call(grid.children,function(b){
+      b.classList.toggle("on",b.textContent===label);
+    });
+  }
+
+  LEVELS.forEach(function(l){
+    var b=document.createElement("button");
+    b.className="lv";b.textContent=l;
+    b.addEventListener("click",function(){
+      var s={level:l,time:Date.now()};save(s);render(s);
+    });
+    grid.appendChild(b);
+  });
+  document.getElementById("clear").addEventListener("click",function(){save(null);render(null)});
+
+  render(load());
+})();
+</script>
+</body>
+</html>
